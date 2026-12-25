@@ -100,7 +100,9 @@ a **GitHub Release with the upload-ready zip**.
 2. Pay the fee at https://chrome.google.com/webstore/devconsole
 3. New item → upload zip → paste fields from **`store/listing.md`**
    (name, descriptions, screenshots checklist, permission justifications)
-4. Link the hosted **`store/PRIVACY_POLICY.md`** (GitHub Pages is easiest)
+4. Link the hosted privacy policy: enable GitHub Pages (Settings → Pages →
+   Source: **main / docs**) — the policy is the page at the site root
+   `https://<username>.github.io/<repo>/`
 5. Submit — review typically 1–3 days
 
 **Microsoft Edge Add-ons** (free): same zip → https://partner.microsoft.com/microsoftedge

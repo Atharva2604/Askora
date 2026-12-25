@@ -1,7 +1,9 @@
 # Chrome Web Store / Edge Add-ons — Listing Package
 
 Copy-paste assets for the developer dashboard. Keep the privacy policy hosted
-somewhere public (GitHub Pages on this repo works: `store/PRIVACY_POLICY.md`).
+somewhere public: GitHub Pages on this repo serves `docs/index.html` automatically
+(enable it in Settings → Pages → Source: **main / docs**) at
+`https://<username>.github.io/<repo>/`.
 
 ---
 
