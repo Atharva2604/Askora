@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Askora Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../icons/icon48.png" alt="" width="32" height="32" />
+      <div>
+        <h1>Askora Settings</h1>
+        <p class="muted">Chat with any page or PDF — configure where answers come from.</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Answer engine</h2>
+      <label class="radio">
+        <input type="radio" name="mode" value="mock" />
+        <span><strong>Mock (demo)</strong> — local rule-based replies, no API key, works offline.</span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="mode" value="openai" />
+        <span><strong>OpenAI-compatible API</strong> — OpenAI, Groq, OpenRouter, Ollama… (bring your own key).</span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="mode" value="custom" />
+        <span><strong>Custom server</strong> — any HTTP endpoint answering <code>{question, context}</code> with <code>{answer}</code>.</span>
+      </label>
+
+      <div id="api-fields" class="fields">
+        <label>
+          API endpoint URL
+          <input type="url" id="endpoint" placeholder="https://api.groq.com/openai/v1/chat/completions" autocomplete="off" />
+          <small id="endpoint-help">
+            Full <code>/chat/completions</code> URL for OpenAI-compatible mode; full URL of your
+            endpoint for custom-server mode (e.g. <code>https://your-app.example.com/ask</code>).
+          </small>
+        </label>
+        <label>
+          API key
+          <input type="password" id="apikey" placeholder="sk-… / your-key" autocomplete="off" />
+          <small>Stored only in this browser (<code>chrome.storage.local</code>) and sent only to the endpoint above.</small>
+        </label>
+        <label>
+          Model <span class="muted">(OpenAI-compatible mode only)</span>
+          <input type="text" id="model" placeholder="gpt-4o-mini" autocomplete="off" />
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Appearance</h2>
+      <label>
+        Panel theme
+        <select id="theme">
+          <option value="auto">Follow system (auto)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="primary">Save</button>
+      <button id="test" class="ghost">Test connection</button>
+      <button id="clear" class="danger">Clear all local data</button>
+    </div>
+    <div id="status" class="status" role="status"></div>
+
+    <footer class="muted">
+      Shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> toggles the panel (rebind at
+      <code>chrome://extensions/shortcuts</code>). No browsing data ever leaves your browser except the
+      page text you ask about, sent to your configured endpoint.
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

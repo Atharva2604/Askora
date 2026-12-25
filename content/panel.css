@@ -1,0 +1,357 @@
+/* Askora floating panel — every class is ak- prefixed to avoid page clashes.
+   Theming via CSS variables: light is default, dark applies when
+   data-theme="dark", or data-theme="auto" + prefers-color-scheme: dark. */
+
+.ak-panel {
+  --ak-bg: #ffffff;
+  --ak-fg: #111827;
+  --ak-muted: #6b7280;
+  --ak-border: #e5e7eb;
+  --ak-surface: #f9fafb;
+  --ak-chip-bg: #f3f4f6;
+  --ak-chip-fg: #374151;
+  --ak-user-bg: #059669;
+  --ak-user-fg: #ffffff;
+  --ak-assistant-bg: #ffffff;
+  --ak-input-bg: #ffffff;
+  --ak-input-border: #d1d5db;
+  --ak-accent: #059669;
+  --ak-accent-strong: #047857;
+  --ak-quote-bg: #ecfdf5;
+  --ak-quote-border: #a7f3d0;
+  --ak-src-bg: #ecfdf5;
+  --ak-src-fg: #047857;
+  --ak-src-border: #a7f3d0;
+
+  position: fixed;
+  right: 22px;
+  bottom: 88px;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  height: min(560px, calc(100vh - 130px));
+  background: var(--ak-bg);
+  color: var(--ak-fg);
+  border: 1px solid var(--ak-border);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  z-index: 2147483001;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ak-panel[hidden] {
+  display: none !important;
+}
+.ak-panel.ak-dragging {
+  user-select: none;
+  opacity: 0.96;
+}
+
+/* ---------- dark theme ---------- */
+.ak-panel[data-theme="dark"] {
+  --ak-bg: #111827;
+  --ak-fg: #f3f4f6;
+  --ak-muted: #9ca3af;
+  --ak-border: #374151;
+  --ak-surface: #1f2937;
+  --ak-chip-bg: #1f2937;
+  --ak-chip-fg: #d1d5db;
+  --ak-assistant-bg: #1f2937;
+  --ak-input-bg: #1f2937;
+  --ak-input-border: #4b5563;
+  --ak-quote-bg: #064e3b;
+  --ak-quote-border: #047857;
+  --ak-src-bg: #064e3b;
+  --ak-src-fg: #6ee7b7;
+  --ak-src-border: #047857;
+}
+@media (prefers-color-scheme: dark) {
+  .ak-panel[data-theme="auto"] {
+    --ak-bg: #111827;
+    --ak-fg: #f3f4f6;
+    --ak-muted: #9ca3af;
+    --ak-border: #374151;
+    --ak-surface: #1f2937;
+    --ak-chip-bg: #1f2937;
+    --ak-chip-fg: #d1d5db;
+    --ak-assistant-bg: #1f2937;
+    --ak-input-bg: #1f2937;
+    --ak-input-border: #4b5563;
+    --ak-quote-bg: #064e3b;
+    --ak-quote-border: #047857;
+    --ak-src-bg: #064e3b;
+    --ak-src-fg: #6ee7b7;
+    --ak-src-border: #047857;
+  }
+}
+
+/* ---------- floating action button ---------- */
+.ak-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background: #059669;
+  color: #fff;
+  cursor: pointer;
+  z-index: 2147483000;
+  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ak-fab:hover {
+  transform: scale(1.07);
+  background: #047857;
+}
+.ak-fab.ak-open {
+  background: #111827;
+}
+
+/* ---------- header ---------- */
+.ak-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #fff;
+  cursor: grab;
+  flex: 0 0 auto;
+}
+.ak-head:active {
+  cursor: grabbing;
+}
+.ak-logo {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+.ak-logo svg {
+  width: 16px;
+  height: 16px;
+}
+.ak-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.ak-title {
+  font-weight: 700;
+  font-size: 14px;
+}
+.ak-sub {
+  font-size: 11px;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ak-icon-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  flex: 0 0 auto;
+}
+.ak-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- context chip ---------- */
+.ak-chip {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--ak-chip-fg);
+  background: var(--ak-chip-bg);
+  border-bottom: 1px solid var(--ak-border);
+  padding: 6px 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ak-chip-warn {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+/* ---------- messages ---------- */
+.ak-msgs {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--ak-surface);
+}
+.ak-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 92%;
+}
+.ak-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.ak-assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.ak-bubble {
+  padding: 9px 12px;
+  border-radius: 14px;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.ak-user .ak-bubble {
+  background: var(--ak-user-bg);
+  color: var(--ak-user-fg);
+  border-bottom-right-radius: 4px;
+}
+.ak-assistant .ak-bubble {
+  background: var(--ak-assistant-bg);
+  border: 1px solid var(--ak-border);
+  border-bottom-left-radius: 4px;
+}
+.ak-bubble blockquote {
+  margin: 4px 0;
+  padding: 4px 10px;
+  border-left: 3px solid var(--ak-quote-border);
+  background: var(--ak-quote-bg);
+  border-radius: 6px;
+  font-style: italic;
+}
+.ak-bubble strong {
+  font-weight: 700;
+}
+.ak-srcs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.ak-src {
+  font-size: 11px;
+  background: var(--ak-src-bg);
+  color: var(--ak-src-fg);
+  border: 1px solid var(--ak-src-border);
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: help;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- typing indicator ---------- */
+.ak-typing {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--ak-muted);
+  padding: 4px 14px;
+  background: var(--ak-surface);
+}
+.ak-dots i {
+  animation: ak-blink 1.2s infinite;
+  font-style: normal;
+}
+.ak-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.ak-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes ak-blink {
+  0%, 60%, 100% {
+    opacity: 0.25;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* ---------- input ---------- */
+.ak-input-row {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--ak-border);
+  background: var(--ak-bg);
+  align-items: flex-end;
+}
+.ak-input {
+  flex: 1;
+  resize: none;
+  border: 1px solid var(--ak-input-border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  max-height: 120px;
+  background: var(--ak-input-bg);
+  color: var(--ak-fg);
+}
+.ak-input:focus {
+  border-color: var(--ak-accent);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+.ak-input::placeholder {
+  color: var(--ak-muted);
+}
+.ak-send {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: var(--ak-accent);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.ak-send:hover {
+  background: var(--ak-accent-strong);
+}
+
+/* ---------- highlight-to-ask bubble ---------- */
+.ak-sel-bubble {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: 2147483002;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  background: #059669;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+.ak-sel-bubble:hover {
+  background: #047857;
+}
+.ak-sel-bubble[hidden] {
+  display: none;
+}

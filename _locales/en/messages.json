@@ -1,0 +1,38 @@
+{
+  "extName": {
+    "message": "Askora — Chat with any page or PDF",
+    "description": "Extension name shown in the Chrome Web Store and toolbar."
+  },
+  "extDescription": {
+    "message": "Chat with any webpage or PDF without leaving the tab: floating panel, highlight-to-ask, citations, and a pluggable AI backend (bring your own API key or self-hosted RAG).",
+    "description": "Extension description shown in the Chrome Web Store."
+  },
+  "popupChecking": {
+    "message": "Checking page…"
+  },
+  "popupReady": {
+    "message": "Ready on: $1$",
+    "description": "Popup status when the content script is available.",
+    "placeholders": {
+      "1": { "content": "$1" }
+    }
+  },
+  "popupUnavailable": {
+    "message": "Askora can't run on this page (chrome://, Web Store, new tab). Open a normal website or PDF."
+  },
+  "popupOpen": {
+    "message": "Open chat panel"
+  },
+  "popupClose": {
+    "message": "Close chat panel"
+  },
+  "popupClear": {
+    "message": "Clear conversation"
+  },
+  "popupSettings": {
+    "message": "Settings"
+  },
+  "popupError": {
+    "message": "Could not reach the page — try reloading the tab."
+  }
+}
